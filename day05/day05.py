@@ -1,22 +1,21 @@
-from functools import reduce, lru_cache
-from itertools import product
 import sys
+from functools import lru_cache, reduce
+from itertools import product
 
-from helpers import read_file, print_answers
+from helpers import print_answers, read_file
+
 
 @lru_cache
 def press(state: int, button: str):
+    """Based on a button instruction, calculate the new integer state."""
 
-    l = len(button)
-    if l == 1:
+    l_instruction = len(button)
+    if l_instruction == 1:
         state = 10 * state + int(button)
 
-    elif l == 2:
+    elif l_instruction == 2:
         val = int(button[1])
-        if button[0] == "*":
-            state = state * val
-        else:
-            state = state // val
+        state = state * val if button[0] == "*" else state // val
     elif button == "oct":
         state = int(format(state, "o"))
     elif button == "bksp":
@@ -30,15 +29,14 @@ def press(state: int, button: str):
 
 
 def solve1(inp: str):
+    """Get a set of all possible button combinations to try.
+    Then execute them as a set of commands, making sure to record any unique digits that are found
+    so they can be summed as the result."""
 
     inp = inp.replace("[", "").replace("]", "")
     choices = inp.split(" ")
 
-    all_sequences = [
-        list(sequence)
-        for length in range(3 + 1)
-        for sequence in product(choices, repeat=length)
-    ]
+    all_sequences = [list(sequence) for length in range(3 + 1) for sequence in product(choices, repeat=length)]
 
     answers = set()
     for commands in all_sequences:
@@ -49,6 +47,11 @@ def solve1(inp: str):
 
 
 def solve2(inp: str):
+    """Recursively keep pressing buttons, making sure to record unique numbers.
+    Stop if the number of digits in the screen goes over 4, or we have already seen the result,
+    or if the button press does not change the state of the screen.
+    """
+
     numbers_seen = set()
 
     inp = inp.replace("[", "").replace("]", "")
@@ -69,7 +72,6 @@ def solve2(inp: str):
 
 
 if __name__ == "__main__":
-
     sys.setrecursionlimit(10000)
 
     example = "[9] [*9] [/2] [1->9] [oct] [bksp]"
@@ -81,5 +83,3 @@ if __name__ == "__main__":
     part2 = solve2(question_input)
 
     print_answers(part1, part2)
-
-

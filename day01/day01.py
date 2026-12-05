@@ -1,7 +1,7 @@
 from collections import Counter
 from math import prod
 
-from helpers import read_file, print_answers
+from helpers import print_answers, read_file
 
 
 def solve(inp):
@@ -11,12 +11,15 @@ def solve(inp):
     and output the most and least common digits as a tuple.
     """
     c = Counter(list(map(int, inp.split("\n"))))
-    s = sorted(list(c.items()), key=lambda x:x[1], reverse=True)
-    calc = lambda x: prod(v[0] for v in x)
+    s = sorted(list(c.items()), key=lambda x: x[1], reverse=True)
+
+    def calc(x):
+        return prod(v[0] for v in x)
+
     return calc(s[:3]), calc(s[-3:])
 
-if __name__ == "__main__":
 
+if __name__ == "__main__":
     example = read_file("example.txt")
     assert solve(example) == (186276, 193050)
 

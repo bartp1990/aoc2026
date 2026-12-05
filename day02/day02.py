@@ -1,11 +1,11 @@
 from collections import Counter
 
-from helpers import read_file, print_answers
+from helpers import print_answers, read_file
 
 colors = "roygbv"
 max_dinstance_rank = "r" + colors[:0:-1]
 num_colors = len(colors)
-color_rank = dict(zip(colors, range(6)))
+color_rank = dict(zip(colors, range(6), strict=False))
 
 
 def solve(inp: str):
@@ -30,6 +30,7 @@ def solve(inp: str):
 
     return distance
 
+
 def solve_2(inp: str):
     """Resort the string based on max distance rank
 
@@ -45,7 +46,6 @@ def solve_2(inp: str):
 
 
 if __name__ == "__main__":
-
     assert solve("roygbv") == 11
     assert solve("vbgyor") == 30
     assert solve("vvvvvv") == 35
@@ -53,7 +53,6 @@ if __name__ == "__main__":
     assert solve_2("vrvbvg") == 33
     assert solve_2("groovyyoyo") == 55
     assert solve_2("roygbvroygbvroygbv") == 103
-
 
     question_input = read_file("input.txt")
     part1 = solve(question_input)
